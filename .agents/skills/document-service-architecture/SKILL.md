@@ -1,35 +1,24 @@
 ---
 name: document-service-architecture
-description: Document significant architecture decisions in ADRs, draw Mermaid service and cloud deployment diagrams, and create or maintain service READMEs with verified CI and coverage badges. Use for new services and changes affecting their documentation.
+description: Create or update project and service documentation, including READMEs, ADRs, Mermaid diagrams, contracts, setup guides and verified badges. Use for documentation requests, new services, significant decisions and changes affecting existing docs.
 ---
 
-# Document service architecture and operation
+# Document projects and services
 
-## Capture decisions
+## Establish context
 
-Follow repository conventions or use numbered Markdown ADRs under docs/adr. Record decisions with meaningful consequences for contracts, data, reliability, cost, security, or future change. Include status, date, context, constraints, alternatives considered, decision, rationale, consequences, risks and mitigations. Consider the simplest viable alternative. Distinguish proposals from accepted decisions. Preserve historical records and link superseding ADRs.
+Read the target repository's instructions, nearby documentation, source, manifests and workflows. Use its documentation language, terminology, identity, conventions and paths. If unspecified, follow the nearest maintained documentation, then the user's language. Localize headings, prose, examples, diagram labels and alt text while preserving literal commands, identifiers and product names.
 
-## Explain the architecture
+Preserve unrelated content. Treat templates as defaults for gaps. Never transfer branding, mascots, attribution, social profiles, license terms or project facts from another repository. Keep updates proportional to the requested change.
 
-Use fenced Mermaid diagrams in Markdown. Show the service boundary, callers, dependencies, data stores and labeled flows. Provide a second, explicitly proposed, vendor-neutral cloud deployment view showing how the service could run. Use generic capabilities and show relevant network boundaries, compute, storage, and operational dependencies. Share a deployment view across services when appropriate.
+## Select resources
 
-Explain which requirement justifies each component and what would be lost by removing it. Omit speculative infrastructure. Clearly separate deployed facts from proposed topology.
+Resolve these links from this file. Load only the relevant resources, including during updates.
 
-## Maintain a README for every service
+- For a project README or a README.md at each new service root, apply the [README guide](references/readme.md) and adapt the [README template](assets/templates/readme.md).
+- For architecture, business flows, sequences, deployment or integration, use the [Mermaid guide](references/mermaid.md) to select and adapt a native diagram.
+- For decisions with significant impact on contracts, data, reliability, cost, security or future change, adapt the [ADR template](assets/templates/adr.md). Use existing numbering or numbered Markdown files under docs/adr. Preserve decision history and link superseding records in both directions. Distinguish proposals from accepted decisions.
 
-Use README.md at the service root. Keep service-specific details in each README even when linking to shared documentation. Include:
+## Verify before delivery
 
-- Purpose, responsibilities, technologies and relevant versions.
-- Local prerequisites, setup, startup commands, and how to verify readiness.
-- Configuration and environment variables with purpose, required status, safe defaults, and secret handling. Never include real credentials.
-- APIs and contracts, including authentication, request and response behavior, errors, events or schemas as applicable.
-- An embedded Mermaid architecture diagram, the cloud deployment view or its link, and links to relevant ADRs.
-- Test prerequisites, commands, coverage instructions, and report locations.
-- CI/CD workflow links, triggers, checks, delivery targets and approval requirements.
-- A language badge matching the actual source, a dynamic GitHub Actions status badge, and a dynamic service coverage badge.
-
-## Verify the documentation
-
-Derive the workflow badge from the actual repository, workflow filename and intended branch. Link it to the workflow. Use the pipeline's verified coverage badge endpoint and link the underlying report. Check that metric, service, branch and source run match. Never hardcode percentages or success states. If publication or access is pending, identify the missing integration and keep the badge requirement open.
-
-Check relative paths from each README, render Mermaid where possible, verify documented commands in a safe environment, and check badge visibility for intended readers. Report any unverified instructions, diagrams or links.
+Replace template fields, remove unused sections and check claims against the target revision. Resolve links from each generated file, including localized anchors. Embed diagrams and link project-owned artifacts so the output remains usable without this skill. Render diagrams when possible, check safe commands in an isolated environment and report any unverified instructions, links, badges or diagrams.

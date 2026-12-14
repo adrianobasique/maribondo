@@ -1,0 +1,17 @@
+%%{init: {"theme": "base", "themeVariables": {"edgeLabelBackground": "#0D2B40", "textColor": "#8BD5FF", "primaryTextColor": "#8BD5FF", "lineColor": "#8497A8"}, "flowchart": {"wrappingWidth": 320, "nodeSpacing": 44, "rankSpacing": 22, "padding": 10, "curve": "basis"}}}%%
+flowchart TD
+    Request("Receive request") --> Valid("Input valid?")
+    Valid -->|No| Reject("Explain validation errors")
+    Reject -->|Revised input| Request
+    Valid -->|Yes| Process("Perform operation")
+    Process --> Completed("Operation successful?")
+    Completed -->|No| Failure("Report failure")
+    Completed -->|Yes| Report("Confirm outcome")
+
+    classDef base fill:#0D2B40,stroke:#214563,stroke-width:1px,color:#8BD5FF
+    classDef decision fill:#071D2E,stroke:#8BD5FF,stroke-width:1.5px,stroke-dasharray:3 4,color:#8BD5FF
+    class Request,Reject,Process,Failure,Report base
+    class Valid,Completed decision
+    style Request stroke:#5386A6,stroke-width:1.5px,font-weight:bold
+    style Report stroke:#5386A6,stroke-width:1.5px,font-weight:bold
+    linkStyle default stroke:#8497A8,stroke-width:1.2px

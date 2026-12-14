@@ -1,0 +1,13 @@
+%%{init: {"theme": "base", "themeVariables": {"edgeLabelBackground": "#0D2B40", "textColor": "#8BD5FF", "primaryTextColor": "#8BD5FF", "lineColor": "#8497A8"}, "flowchart": {"wrappingWidth": 260, "nodeSpacing": 16, "rankSpacing": 30, "padding": 12, "curve": "monotoneX"}}}%%
+flowchart LR
+    Caller("Client") -->|Request| Focus("Application")
+    Focus -->|Apply rules| Domain("Domain logic")
+    Focus -->|Read or write| Data("Storage adapter")
+    Data -->|Query| Store("Data store")
+
+    classDef base fill:#0D2B40,stroke:#214563,stroke-width:1px,color:#8BD5FF
+    classDef group fill:#0D2B40,stroke:#214563,stroke-width:1px,color:#8BD5FF,font-weight:bold
+    class Caller,Focus,Store base
+    class Domain,Data group
+    style Focus stroke:#8BD5FF,stroke-width:2px,font-size:20px,font-weight:bold
+    linkStyle default stroke:#8497A8,stroke-width:1.2px
