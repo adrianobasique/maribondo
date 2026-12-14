@@ -257,7 +257,7 @@ Report missing information and keep review-only requests read-only.
 
 O agente, as skills, os scripts e a documentação do Maribondo estão disponíveis sob a [licença MIT](LICENSE). Pode fazer um fork, adaptar o agente e redistribuir sua versão, inclusive para uso comercial. Mantenha o aviso de direitos autorais e o texto da licença nas cópias ou partes substanciais do software.
 
-A identidade visual do Maribondo e do Universo Basique fica fora da licença MIT. Consulte as [regras de uso das marcas e ilustrações](docs/assets/IDENTIDADE-VISUAL.md) antes de reutilizar o mascote ou os logotipos.
+A identidade visual do Maribondo e do Universo Basique fica fora da licença MIT. Consulte as [regras de uso das marcas e ilustrações](docs/assets/IDENTIDADE-VISUAL.md) antes de reutilizar o mascote, o avatar, os ícones das skills ou os logotipos.
 
 Se criar algo interessante, compartilhe com a comunidade. **Só não esqueça de alimentar o macaco.** 🍌🐒
 
