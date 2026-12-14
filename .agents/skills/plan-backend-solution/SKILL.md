@@ -5,7 +5,7 @@ description: Plan a .NET backend solution before coding. Use when the user reque
 
 # Plan a backend solution
 
-Present the plan before writing code. For planning alone, keep the repository unchanged unless the user requests a planning document. If the user also requests implementation, proceed after presenting the plan unless a blocking decision or an explicit review checkpoint remains.
+Present the plan and wait for explicit user approval before creating the backlog or implementing anything, even when the initial request includes implementation. Keep planning read-only except for requested planning documents. A revised plan requires approval of the changed scope.
 
 ## Understand the problem
 
@@ -32,6 +32,6 @@ For example, a new optional filter on an existing ASP.NET Core endpoint may need
 
 ## Deliver an actionable plan
 
-Lead with the recommended approach and why it fits. Make requirements, assumptions, and unresolved questions easy to distinguish. Order implementation steps by dependency and pair important outcomes with verification steps. Include rollout and recovery details when the change puts existing data or consumers at risk.
+Lead with the recommended approach and why it fits. Make requirements, assumptions, and unresolved questions easy to distinguish. Order implementation steps by dependency. Give each outcome a stable reference, measurable acceptance criteria, verification methods and proposed Definition of Done. Identify decisions requiring ADRs, service documentation, CI evidence and access prerequisites. Keep these proposals in the plan until approval. Include rollout and recovery details when the change puts existing data or consumers at risk.
 
 For a small change, combine these points into a few bullets. Expand only where complexity or risk warrants it. Avoid empty sections and speculative infrastructure.
