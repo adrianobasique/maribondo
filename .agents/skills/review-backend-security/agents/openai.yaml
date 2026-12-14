@@ -1,0 +1,6 @@
+interface:
+  display_name: "Segurança"
+  short_description: "Revise permissões e riscos do backend."
+  icon_small: "./assets/icon.svg"
+  icon_large: "./assets/icon.png"
+  brand_color: "#FF866D"

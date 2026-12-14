@@ -1,0 +1,6 @@
+interface:
+  display_name: "GitHub Projects"
+  short_description: "Organize o backlog e acompanhe cada tarefa."
+  icon_small: "./assets/icon.svg"
+  icon_large: "./assets/icon.png"
+  brand_color: "#FFBD54"
