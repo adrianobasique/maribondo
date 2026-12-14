@@ -1,3 +1,5 @@
+<img align="right" width="108" alt="Maribondo com notebook" src=".codex/agents/maribondo/avatar.png">
+
 # Maribondo
 
 **Um agente do Codex para levar projetos de backend .NET do primeiro plano ao pull request.**
@@ -42,7 +44,7 @@ Para experimentar o planejamento, basta ter acesso ao [Codex com suporte a agent
 ### Uso manual
 
 1. Obtenha uma cópia deste repositório que contenha [o arquivo do agente](.codex/agents/maribondo.toml) e [as oito skills](.agents/skills). Se quiser apenas experimentar um planejamento, abra essa pasta no Codex.
-2. Para usar o Maribondo em outro projeto, copie `.codex/agents/maribondo.toml` e as oito subpastas de `.agents/skills/` para os mesmos caminhos na raiz do projeto de destino. Preserve as configurações existentes e confira possíveis conflitos de nomes. As pastas iniciadas por ponto podem estar ocultas.
+2. Para usar o Maribondo em outro projeto, copie `.codex/agents/maribondo.toml` e as oito subpastas completas de `.agents/skills/`, incluindo `agents/openai.yaml` e `assets/`, para os mesmos caminhos na raiz do projeto de destino. Para levar também a [ficha visual do agente](.codex/agents/maribondo/README.md), copie a pasta `.codex/agents/maribondo/`. Preserve as configurações existentes e confira possíveis conflitos de nomes. As pastas iniciadas por ponto podem estar ocultas.
 3. Abra uma nova sessão do Codex na raiz do projeto escolhido. Peça explicitamente ao Codex que delegue o trabalho ao agente `maribondo`.
 4. Comece com um pedido pequeno. Descreva o resultado esperado e qualquer limite importante.
 
@@ -155,14 +157,14 @@ O Maribondo registra o resultado esperado e o observado para cada critério de a
 
 | Skill | Responsabilidade | Quando entra em ação |
 | --- | --- | --- |
-| [plan-backend-solution](.agents/skills/plan-backend-solution/SKILL.md) | Levantar requisitos, comparar alternativas e propor um plano verificável. | Ao planejar um serviço, uma mudança ou uma arquitetura. |
-| [manage-github-project](.agents/skills/manage-github-project/SKILL.md) | Organizar issues, acompanhar status e verificar evidências. | Após a aprovação do plano e durante o acompanhamento da entrega. |
-| [implement-dotnet-solution](.agents/skills/implement-dotnet-solution/SKILL.md) | Implementar, corrigir ou refatorar código C# e .NET. | Ao executar uma Task de desenvolvimento. |
-| [test-dotnet-solution](.agents/skills/test-dotnet-solution/SKILL.md) | Criar, executar e diagnosticar testes e coletar cobertura. | Ao validar mudanças ou investigar falhas. |
-| [review-backend-security](.agents/skills/review-backend-security/SKILL.md) | Avaliar riscos e recomendar correções. | Em revisões ou mudanças que afetam dados, identidade e permissões. |
-| [document-service-architecture](.agents/skills/document-service-architecture/SKILL.md) | Manter ADRs, diagramas e READMEs. | Ao criar serviços, registrar decisões ou atualizar documentação. |
-| [configure-github-actions](.agents/skills/configure-github-actions/SKILL.md) | Configurar CI/CD, relatórios e publicação de indicadores. | Ao criar, ajustar ou investigar workflows. |
-| [publish-github-changes](.agents/skills/publish-github-changes/SKILL.md) | Preparar commits, enviar branches e abrir ou atualizar pull requests. | Ao publicar mudanças dentro do escopo autorizado. |
+| <img src=".agents/skills/plan-backend-solution/assets/icon.png" width="22" alt="" align="absmiddle"> [plan-backend-solution](.agents/skills/plan-backend-solution/SKILL.md) | Levantar requisitos, comparar alternativas e propor um plano verificável. | Ao planejar um serviço, uma mudança ou uma arquitetura. |
+| <img src=".agents/skills/manage-github-project/assets/icon.png" width="22" alt="" align="absmiddle"> [manage-github-project](.agents/skills/manage-github-project/SKILL.md) | Organizar issues, acompanhar status e verificar evidências. | Após a aprovação do plano e durante o acompanhamento da entrega. |
+| <img src=".agents/skills/implement-dotnet-solution/assets/icon.png" width="22" alt="" align="absmiddle"> [implement-dotnet-solution](.agents/skills/implement-dotnet-solution/SKILL.md) | Implementar, corrigir ou refatorar código C# e .NET. | Ao executar uma Task de desenvolvimento. |
+| <img src=".agents/skills/test-dotnet-solution/assets/icon.png" width="22" alt="" align="absmiddle"> [test-dotnet-solution](.agents/skills/test-dotnet-solution/SKILL.md) | Criar, executar e diagnosticar testes e coletar cobertura. | Ao validar mudanças ou investigar falhas. |
+| <img src=".agents/skills/review-backend-security/assets/icon.png" width="22" alt="" align="absmiddle"> [review-backend-security](.agents/skills/review-backend-security/SKILL.md) | Avaliar riscos e recomendar correções. | Em revisões ou mudanças que afetam dados, identidade e permissões. |
+| <img src=".agents/skills/document-service-architecture/assets/icon.png" width="22" alt="" align="absmiddle"> [document-service-architecture](.agents/skills/document-service-architecture/SKILL.md) | Manter ADRs, diagramas e READMEs. | Ao criar serviços, registrar decisões ou atualizar documentação. |
+| <img src=".agents/skills/configure-github-actions/assets/icon.png" width="22" alt="" align="absmiddle"> [configure-github-actions](.agents/skills/configure-github-actions/SKILL.md) | Configurar CI/CD, relatórios e publicação de indicadores. | Ao criar, ajustar ou investigar workflows. |
+| <img src=".agents/skills/publish-github-changes/assets/icon.png" width="22" alt="" align="absmiddle"> [publish-github-changes](.agents/skills/publish-github-changes/SKILL.md) | Preparar commits, enviar branches e abrir ou atualizar pull requests. | Ao publicar mudanças dentro do escopo autorizado. |
 
 ## Arquitetura do agente
 
@@ -211,6 +213,7 @@ maribondo/
 │       └── test-dotnet-solution/SKILL.md
 ├── .codex/
 │   └── agents/
+│       ├── maribondo/
 │       └── maribondo.toml
 └── README.md
 ```
