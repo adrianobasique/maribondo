@@ -81,30 +81,39 @@ Você pode explicar o problema como explicaria a alguém da equipe. Não precisa
 O diagrama mostra uma entrega completa. Pedidos isolados usam apenas as etapas necessárias. Se faltar acesso, o agente deve explicar o impedimento antes de executar a ação que depende dele.
 
 ```mermaid
+%%{init: {"theme": "base", "themeVariables": {"edgeLabelBackground": "#0D2B40", "textColor": "#8BD5FF", "primaryTextColor": "#8BD5FF", "lineColor": "#8497A8"}, "flowchart": {"wrappingWidth": 320, "nodeSpacing": 44, "rankSpacing": 22, "padding": 10, "curve": "basis"}}}%%
 flowchart TD
-    Request["Solicitação do usuário"] --> Plan["Planejamento e critérios de aceite"]
-    Plan --> Approval{"Plano aprovado?"}
-    Approval -->|Revisar| Plan
-    Approval -->|Pendente| Wait["Aguardar decisão humana"]
+    Request("Solicitação do usuário") --> Plan("Planejamento e critérios de aceite")
+    Plan --> Approval("Plano aprovado?")
+    Approval -->|Não · Revisar| Plan
+    Approval -->|Pendente| Wait("Aguardar decisão humana")
     Wait --> Approval
-    Approval -->|Sim| Backlog["Organizar e verificar o backlog"]
-    Backlog --> Ready{"Task disponível?"}
-    Ready -->|Não| Block["Registrar e resolver impedimentos"]
+    Approval -->|Sim| Backlog("Organizar e verificar o backlog")
+    Backlog --> Ready("Task disponível?")
+    Ready -->|Sim| Work("Implementar e documentar")
+    Ready -->|Não| Block("Registrar e resolver impedimentos")
     Block --> Ready
-    Ready -->|Sim| Work["Implementar e documentar"]
-    Work --> Checks["Executar testes e revisar segurança"]
-    Checks --> Local{"Validação local atendida?"}
+    Work --> Checks("Executar testes e revisar segurança")
+    Checks --> Local("Validação local atendida?")
     Local -->|Não| Work
-    Local -->|Sim| Publish["Commit, push e pull request autorizados"]
-    Publish --> CI["Conferir CI, revisão e evidências"]
-    CI --> Done{"Critérios de aceite e DoD atendidos?"}
-    Done -->|Correção necessária| Work
+    Local -->|Sim| Publish("Commit, push e pull request autorizados")
+    Publish --> CI("Conferir CI, revisão e evidências")
+    CI --> Done("Critérios de aceite e DoD atendidos?")
     Done -->|Evidência pendente| CI
-    Done -->|Sim| Close["Registrar evidências e concluir Task"]
-    Close --> More{"Há outras Tasks?"}
+    Done -->|Não · Correção necessária| Work
+    Done -->|Sim| Close("Registrar evidências e concluir Task")
+    Close --> More("Há outras Tasks?")
     More -->|Sim| Ready
-    More -->|Não| Parents["Validar User Stories, Features e Epic"]
-    Parents -->|Validação concluída| Report["Relatar entrega, riscos e pendências"]
+    More -->|Não| Parents("Validar User Stories, Features e Epic")
+    Parents -->|Validação concluída| Report("Relatar entrega, riscos e pendências")
+
+    classDef base fill:#0D2B40,stroke:#214563,stroke-width:1px,color:#8BD5FF
+    classDef decision fill:#071D2E,stroke:#8BD5FF,stroke-width:1.5px,stroke-dasharray:3 4,color:#8BD5FF
+    class Request,Plan,Wait,Backlog,Block,Work,Checks,Publish,CI,Close,Parents,Report base
+    class Approval,Ready,Local,Done,More decision
+    style Request stroke:#5386A6,stroke-width:1.5px,font-weight:bold
+    style Report stroke:#5386A6,stroke-width:1.5px,font-weight:bold
+    linkStyle default stroke:#8497A8,stroke-width:1.2px
 ```
 
 ### 1. Planejamento e aprovação humana
@@ -159,20 +168,28 @@ O Maribondo registra o resultado esperado e o observado para cada critério de a
 O arquivo TOML define o papel do Maribondo, as regras de aprovação e a escolha das skills. Cada arquivo `SKILL.md` explica como conduzir uma atividade. O Codex utiliza as ferramentas disponíveis na sessão para executar as ações permitidas.
 
 ```mermaid
+%%{init: {"theme": "base", "themeVariables": {"edgeLabelBackground": "#0D2B40", "textColor": "#8BD5FF", "primaryTextColor": "#8BD5FF", "lineColor": "#8497A8"}, "flowchart": {"wrappingWidth": 260, "nodeSpacing": 16, "rankSpacing": 30, "padding": 12, "curve": "monotoneX"}}}%%
 flowchart LR
-    User["Usuário"] -->|Pedido e decisões| Agent["Maribondo no Codex"]
-    Config["maribondo.toml"] -->|Instruções| Agent
-    Agent --> P["Planejamento e gestão"]
-    Agent --> E["Desenvolvimento e qualidade"]
-    Agent --> D["Documentação e entrega"]
-    P --> Plan["plan-backend-solution"]
-    P --> Project["manage-github-project"]
-    E --> Code["implement-dotnet-solution"]
-    E --> Test["test-dotnet-solution"]
-    E --> Security["review-backend-security"]
-    D --> Docs["document-service-architecture"]
-    D --> Actions["configure-github-actions"]
-    D --> Git["publish-github-changes"]
+    User("Usuário") -->|Pedido e decisões| Agent("Maribondo<br/>no Codex")
+    Config("maribondo.toml") -->|Instruções| Agent
+    Agent --> P("Planejamento<br/>e gestão")
+    Agent --> E("Desenvolvimento<br/>e qualidade")
+    Agent --> D("Documentação<br/>e entrega")
+    P --> Plan("plan-backend-solution")
+    P --> Project("manage-github-project")
+    E --> Code("implement-dotnet-solution")
+    E --> Test("test-dotnet-solution")
+    E --> Security("review-backend-security")
+    D --> Docs("document-service-architecture")
+    D --> Actions("configure-github-actions")
+    D --> Git("publish-github-changes")
+
+    classDef base fill:#0D2B40,stroke:#214563,stroke-width:1px,color:#8BD5FF
+    classDef group fill:#0D2B40,stroke:#214563,stroke-width:1px,color:#8BD5FF,font-weight:bold
+    class User,Config,Agent,Plan,Project,Code,Test,Security,Docs,Actions,Git base
+    class P,E,D group
+    style Agent stroke:#8BD5FF,stroke-width:2px,font-size:20px,font-weight:bold
+    linkStyle default stroke:#8497A8,stroke-width:1.2px
 ```
 
 Os três grupos servem para facilitar a leitura. As oito skills ficam no mesmo nível e podem ser combinadas conforme o pedido.
@@ -236,4 +253,14 @@ Report missing information and keep review-only requests read-only.
 
 O Maribondo é um projeto do **Universo Basique**. A proposta aqui é explorar o desenvolvimento de software com IA de um jeito prático, com espaço para entender as decisões, questionar as escolhas e aprender com o código.
 
-Acompanhe o Universo Basique no [YouTube](https://www.youtube.com/@universobasique), no [Instagram](https://www.instagram.com/adrianobasique) e no [GitHub](https://github.com/adrianobasique).
+<p align="center">
+  <a href="https://www.youtube.com/@universobasique"><img alt="Universo Basique no YouTube" src="https://img.shields.io/badge/YouTube-FF0000?style=for-the-badge&amp;logo=youtube&amp;logoColor=white"></a>
+  <a href="https://www.instagram.com/adrianobasique"><img alt="Adriano Basique no Instagram" src="https://img.shields.io/badge/Instagram-E4405F?style=for-the-badge&amp;logo=instagram&amp;logoColor=white"></a>
+  <a href="https://github.com/adrianobasique"><img alt="Adriano Basique no GitHub" src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&amp;logo=github&amp;logoColor=white"></a>
+</p>
+
+<p align="center">
+  <img src="docs/assets/maribondo-supervisor.png" width="160" alt="Maribondo de corpo inteiro, sorrindo e fazendo o gesto de colé com a mão">
+  <br>
+  <em>Idealizado por um humano. Desenvolvido com IA. Supervisionado por um macaco. 🐒</em>
+</p>
