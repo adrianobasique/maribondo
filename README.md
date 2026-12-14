@@ -9,7 +9,7 @@
 [![8 skills](https://img.shields.io/badge/Skills-8-b45309)](#skills)
 [![Licença MIT](https://img.shields.io/badge/Licen%C3%A7a-MIT-22863a)](LICENSE)
 
-[Primeiros passos](#primeiros-passos) · [Exemplos](#conversando-com-o-maribondo) · [Fluxo de entrega](#fluxo-de-entrega) · [Skills](#skills) · [Personalização](#personalização)
+[Instalar pelo GitHub](#instalar-pelo-github) · [Primeiros passos](#primeiros-passos) · [Exemplos](#conversando-com-o-maribondo) · [Fluxo de entrega](#fluxo-de-entrega) · [Skills](#skills) · [Personalização](#personalização)
 
 O Maribondo é um agente de IA com instruções para atuar como desenvolvedor sênior de backend .NET. Você descreve um problema em português. Dentro do Codex, ele pode ler o projeto, propor uma solução, editar arquivos e executar ferramentas conforme o acesso disponível.
 
@@ -31,7 +31,7 @@ A ideia é manter a solução do tamanho do problema. Um filtro novo na API difi
 
 ### Pré-requisitos e permissões
 
-Para experimentar o planejamento, basta ter acesso ao [Codex com suporte a agentes personalizados](https://developers.openai.com/codex/subagents/) e abrir uma pasta com a configuração do Maribondo. As demais ferramentas dependem do pedido.
+Escolha uma forma de uso. O **plugin** instala o Maribondo no seu perfil do Codex para uso em diferentes projetos. O **agente local** continua disponível para quem prefere versionar a configuração junto ao projeto. Evite instalar as duas versões no mesmo ambiente se quiser evitar skills duplicadas.
 
 | Para fazer isto | Você precisa de |
 | --- | --- |
@@ -41,7 +41,47 @@ Para experimentar o planejamento, basta ter acesso ao [Codex com suporte a agent
 | Criar commits, enviar branches e abrir pull requests | Git configurado para commits locais e acesso de escrita ao destino para as operações remotas. |
 | Validar CI/CD | Acesso aos workflows e resultados do GitHub Actions. A execução depende dos runners, das configurações e das permissões do repositório. |
 
-### Uso manual
+### Instalar pelo GitHub
+
+Você precisa do Git, de acesso ao repositório e de uma versão do Codex CLI com os comandos abaixo. Confira com `codex plugin --help`. A instalação foi testada localmente com o Codex CLI 0.153.3. Em ambientes gerenciados, a organização pode restringir marketplaces externos.
+
+Quando a versão com o [catálogo Universo Basique](.agents/plugins/marketplace.json) estiver publicada na branch `main`, execute no terminal:
+
+```bash
+codex plugin marketplace add adrianobasique/maribondo --ref main
+codex plugin add maribondo@universo-basique
+codex plugin list --marketplace universo-basique --json
+```
+
+O primeiro comando registra o marketplace. O segundo instala apenas o Maribondo. No resultado do terceiro, procure `maribondo@universo-basique` com `installed` e `enabled` iguais a `true`. Se o catálogo já estiver registrado, use `codex plugin marketplace upgrade universo-basique` para atualizar a fonte antes de instalar.
+
+Abra uma nova sessão do Codex no projeto de destino e selecione a skill de coordenação pelo menu de skills ou escreva:
+
+> $maribondo:maribondo Planeje uma API de reservas. Mostre os critérios de aceite e aguarde minha aprovação.
+
+O primeiro `maribondo` identifica o plugin e o segundo identifica a skill que coordena a entrega. Ela segue as instruções do agente original. O plugin inclui também as oito skills especializadas, os ícones e os templates. Cada especialidade consulta as regras de coordenação mesmo quando chamada diretamente.
+
+A instalação não copia o agente TOML para o seu projeto, não cria um subagente local e não concede acesso ao GitHub Projects, ao GitHub Actions ou a serviços externos. A aprovação do plano é uma instrução ao modelo. Mantenha as proteções de branch, as revisões e os controles de acesso necessários.
+
+### Remover o plugin
+
+Execute no mesmo perfil do Codex em que fez a instalação:
+
+```bash
+codex plugin remove maribondo@universo-basique
+codex plugin list --marketplace universo-basique --json
+```
+
+Confirme que o plugin saiu de `installed`. Para também remover a fonte, se nenhum outro plugin dela for necessário, execute:
+
+```bash
+codex plugin marketplace remove universo-basique
+codex plugin marketplace list
+```
+
+Abra uma nova sessão. A remoção do plugin não apaga arquivos do projeto nem uma instalação manual do agente.
+
+### Uso manual do agente original
 
 1. Obtenha uma cópia deste repositório que contenha [o arquivo do agente](.codex/agents/maribondo.toml) e [as oito skills](.agents/skills). Se quiser apenas experimentar um planejamento, abra essa pasta no Codex.
 2. Para usar o Maribondo em outro projeto, copie `.codex/agents/maribondo.toml` e as oito subpastas completas de `.agents/skills/`, incluindo `agents/openai.yaml` e `assets/`, para os mesmos caminhos na raiz do projeto de destino. Para levar também a [ficha visual do agente](.codex/agents/maribondo/README.md), copie a pasta `.codex/agents/maribondo/`. Preserve as configurações existentes e confira possíveis conflitos de nomes. As pastas iniciadas por ponto podem estar ocultas.
@@ -51,10 +91,6 @@ Para experimentar o planejamento, basta ter acesso ao [Codex com suporte a agent
 > Use o agente Maribondo para planejar uma API de reservas de salas. Duas pessoas não podem reservar a mesma sala no mesmo horário. Explique as opções e aguarde minha aprovação.
 
 O primeiro resultado esperado é um plano com requisitos, dúvidas, decisões e formas de verificar o resultado. Se o agente não aparecer, confira o diretório aberto, os nomes dos arquivos e o suporte do seu ambiente a [agentes personalizados](https://developers.openai.com/codex/subagents/) e [skills de projeto](https://developers.openai.com/codex/skills/).
-
-### Instalação automatizada
-
-**Em desenvolvimento.** Ainda não há instalador automático neste repositório. Por enquanto, use as instruções manuais acima.
 
 ## Conversando com o Maribondo
 
@@ -202,6 +238,7 @@ Os três grupos servem para facilitar a leitura. As oito skills ficam no mesmo n
 ```text
 maribondo/
 ├── .agents/
+│   ├── plugins/marketplace.json
 │   └── skills/
 │       ├── configure-github-actions/SKILL.md
 │       ├── document-service-architecture/SKILL.md
@@ -215,10 +252,19 @@ maribondo/
 │   └── agents/
 │       ├── maribondo/
 │       └── maribondo.toml
+├── plugins/maribondo/
+│   ├── plugin.json
+│   ├── assets/
+│   └── skills/
+├── scripts/
+│   ├── build-plugin.py
+│   └── test-plugin.py
 └── README.md
 ```
 
 ## Personalização
+
+Para distribuir uma alteração pelo plugin ou incluir outro plugin no catálogo, consulte o [guia de manutenção do marketplace](docs/MARKETPLACE.md).
 
 Para ajustar quando o agente deve agir, edite [maribondo.toml](.codex/agents/maribondo.toml). Para mudar como uma atividade é executada, edite a skill responsável. Mantenha as instruções em inglês e a conversa com o usuário em português brasileiro.
 
