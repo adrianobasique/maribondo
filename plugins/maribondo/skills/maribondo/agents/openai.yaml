@@ -1,0 +1,5 @@
+interface:
+  display_name: "Maribondo"
+  short_description: "Coordene a entrega de backend .NET com aprovação humana."
+  icon_large: "./assets/avatar.png"
+  brand_color: "#0D2B40"

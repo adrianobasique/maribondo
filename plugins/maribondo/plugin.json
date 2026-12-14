@@ -1,0 +1,28 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "maribondo",
+  "version": "0.1.0",
+  "description": "Coordinate .NET backend delivery from planning and explicit approval to verified GitHub changes.",
+  "author": {"name": "Universo Basique", "url": "https://github.com/adrianobasique"},
+  "repository": "https://github.com/adrianobasique/maribondo",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Maribondo",
+        "shortDescription": "Planejamento e entrega de backend .NET com aprovação humana.",
+        "longDescription": "Combine planejamento, GitHub Projects, implementação, testes, segurança, documentação e CI/CD. O Maribondo aguarda sua aprovação do plano antes de criar o backlog ou implementar.",
+        "developerName": "Universo Basique",
+        "category": "Productivity",
+        "websiteURL": "https://github.com/adrianobasique/maribondo",
+        "brandColor": "#0D2B40",
+        "composerIcon": "./assets/avatar.png",
+        "logo": "./assets/avatar.png",
+        "defaultPrompt": [
+          "Use o Maribondo para planejar esta solução e aguarde minha aprovação.",
+          "Use o Maribondo para revisar a segurança deste serviço sem alterar arquivos.",
+          "Use o Maribondo para documentar a arquitetura deste projeto."
+        ]
+      }
+    }
+  }
+}

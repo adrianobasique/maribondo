@@ -1,0 +1,15 @@
+%%{init: {"theme": "base", "themeVariables": {"actorBkg": "#0D2B40", "actorBorder": "#214563", "actorTextColor": "#8BD5FF", "actorLineColor": "#8497A8", "signalColor": "#8497A8", "signalTextColor": "#8BD5FF", "labelBoxBkgColor": "#071D2E", "labelBoxBorderColor": "#8BD5FF", "labelTextColor": "#8BD5FF", "loopTextColor": "#8BD5FF"}, "sequence": {"actorMargin": 48, "messageMargin": 30, "mirrorActors": false, "actorFontWeight": "bold"}}}%%
+sequenceDiagram
+    participant Client
+    participant Service
+    participant Store
+    rect rgb(13, 43, 64)
+        Client->>Service: Submit request
+        Service->>Store: Read record
+        Store-->>Service: Lookup result
+        alt Record found
+            Service-->>Client: Return record
+        else Record missing
+            Service-->>Client: Report missing record
+        end
+    end
